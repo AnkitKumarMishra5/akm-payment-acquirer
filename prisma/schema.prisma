@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id           String   @id @default(cuid())
+  mid          String   @unique
+  name         String
+  interchangeBps Int    @default(75)
+  currency     String   @db.Char(3)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  authorizations Authorization[]
+  batches        SettlementBatch[]
+
+  @@map("merchants")
+}
+
+model Authorization {
+  id         String   @id @default(cuid())
+  merchantId String
+  processorRef String @unique
+
+  amount     Int
+  currency   String   @db.Char(3)
+
+  panLast4   String   @db.Char(4)
+  panBrand   String
+  cardFingerprint String
+
+  status     AuthStatus @default(APPROVED)
+  authCode   String?
+  networkRef String     @unique
+  declineReason String?
+
+  capturedAmount Int    @default(0)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  merchant Merchant  @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  captures Capture[]
+
+  @@index([merchantId, createdAt(sort: Desc)])
+  @@index([cardFingerprint, createdAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@map("authorizations")
+}
+
+model Capture {
+  id              String   @id @default(cuid())
+  authorizationId String
+  processorRef    String   @unique
+  amount          Int
+  currency        String   @db.Char(3)
+  interchangeFee  Int
+  netAmount       Int
+
+  status    CaptureStatus @default(CAPTURED)
+  batchId   String?
+  createdAt DateTime      @default(now())
+
+  authorization Authorization    @relation(fields: [authorizationId], references: [id], onDelete: Cascade)
+  batch         SettlementBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  @@index([authorizationId])
+  @@index([batchId])
+  @@index([status, createdAt])
+  @@map("captures")
+}
+
+model ReversalIntent {
+  id           String   @id @default(cuid())
+  processorRef String   @unique
+  reason       String
+  consumedAt   DateTime?
+  createdAt    DateTime @default(now())
+
+  @@index([consumedAt])
+  @@map("reversal_intents")
+}
+
+model Refund {
+  id           String   @id @default(cuid())
+  processorRef String   @unique
+  captureId    String
+  amount       Int
+  currency     String   @db.Char(3)
+  createdAt    DateTime @default(now())
+
+  @@index([captureId])
+  @@map("refunds")
+}
+
+model SettlementBatch {
+  id         String   @id @default(cuid())
+  merchantId String
+  businessDate DateTime @db.Date
+  grossAmount Int
+  feeAmount   Int
+  netAmount   Int
+  itemCount   Int
+  currency    String   @db.Char(3)
+  status      BatchStatus @default(OPEN)
+  closedAt    DateTime?
+  createdAt   DateTime @default(now())
+
+  merchant Merchant  @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  captures Capture[]
+
+  @@unique([merchantId, businessDate])
+  @@map("settlement_batches")
+}
+
+model LedgerTransaction {
+  id        String   @id @default(cuid())
+  kind      String
+  reference String
+  traceId   String?
+  memo      String
+  createdAt DateTime @default(now())
+
+  entries LedgerEntry[]
+
+  @@index([reference])
+  @@index([traceId])
+  @@index([createdAt(sort: Desc)])
+  @@map("ledger_transactions")
+}
+
+model LedgerEntry {
+  id            String  @id @default(cuid())
+  transactionId String
+  account       String
+  amount        Int
+  currency      String  @db.Char(3)
+
+  transaction LedgerTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@index([account, currency])
+  @@index([transactionId])
+  @@map("ledger_entries")
+}
+
+model TraceEvent {
+  id        String   @id @default(cuid())
+  traceId   String
+  step      String
+  level     String   @default("info")
+  summary   String
+  amount    Int?
+  currency  String?  @db.Char(3)
+  data      Json?
+  createdAt DateTime @default(now())
+
+  @@index([traceId, createdAt])
+  @@map("trace_events")
+}
+
+enum AuthStatus {
+  APPROVED
+  DECLINED
+  REVERSED
+  EXPIRED
+  FULLY_CAPTURED
+}
+
+enum CaptureStatus {
+  CAPTURED
+  SETTLED
+  REFUNDED
+}
+
+enum BatchStatus {
+  OPEN
+  CLOSED
+  TRANSMITTED
+}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1220 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="acqc_bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111a24"/><stop offset="100%" stop-color="#0a0f16"/></linearGradient>
+<filter id="acqc_glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="acqc_ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fa2b5"/></marker>
+</defs>
+<rect width="1220" height="560" rx="20" fill="url(#acqc_bg)"/>
+<text x="50" y="48" font-size="24" font-weight="700" fill="#e8eef6">AKM Bank in the wider platform</text>
+<text x="50" y="72" font-size="12.5" fill="#8fa2b5">Four independently deployed services. They share no code and no schema; between them there is only a signed HTTP contract.</text>
+<line x1="278.0" y1="180" x2="347.3333333333333" y2="180" stroke="#3a4757" stroke-width="1.1" marker-end="url(#acqc_ar)"/>
+<line x1="347.3333333333333" y1="214" x2="278.0" y2="214" stroke="#3a4757" stroke-width="1.1" stroke-dasharray="4 4" marker-end="url(#acqc_ar)"/>
+<text x="312.66666666666663" y="172" text-anchor="middle" font-size="9" fill="#3a4757">pay + rail choice</text>
+<circle r="4" fill="#3a4757" filter="url(#acqc_glow)" opacity="0.4"><animateMotion dur="1.8s" begin="0.0s" repeatCount="indefinite" path="M278.0,180 H347.3333333333333"/></circle>
+<line x1="575.3333333333333" y1="180" x2="644.6666666666666" y2="180" stroke="#3a4757" stroke-width="1.1" marker-end="url(#acqc_ar)"/>
+<line x1="644.6666666666666" y1="214" x2="575.3333333333333" y2="214" stroke="#3a4757" stroke-width="1.1" stroke-dasharray="4 4" marker-end="url(#acqc_ar)"/>
+<text x="610.0" y="172" text-anchor="middle" font-size="9" fill="#3a4757">authorise</text>
+<circle r="4" fill="#3a4757" filter="url(#acqc_glow)" opacity="0.4"><animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M575.3333333333333,180 H644.6666666666666"/></circle>
+<line x1="872.6666666666666" y1="180" x2="942.0" y2="180" stroke="#7f9cf5" stroke-width="1.8" marker-end="url(#acqc_ar)"/>
+<line x1="942.0" y1="214" x2="872.6666666666666" y2="214" stroke="#3a4757" stroke-width="1.1" stroke-dasharray="4 4" marker-end="url(#acqc_ar)"/>
+<text x="907.3333333333333" y="172" text-anchor="middle" font-size="9" fill="#7f9cf5">capture</text>
+<circle r="4" fill="#7f9cf5" filter="url(#acqc_glow)" opacity="1"><animateMotion dur="1.8s" begin="1.0s" repeatCount="indefinite" path="M872.6666666666666,180 H942.0"/></circle>
+<rect x="50.0" y="128" width="228" height="132" rx="14" fill="#141d28" stroke="#3a4757" stroke-width="1" opacity="0.72"/>
+<text x="68.0" y="160" font-size="15" font-weight="700" fill="#8fa2b5">AKM Enterprises</text>
+<text x="68.0" y="179" font-size="10.5" fill="#3a4757">Online store</text>
+<line x1="68.0" y1="190" x2="260.0" y2="190" stroke="#243141"/>
+<text x="68.0" y="208" font-size="10" fill="#8fa2b5">port 4000</text>
+<text x="68.0" y="226" font-size="10" fill="#8fa2b5">own database</text>
+<text x="68.0" y="244" font-size="10" fill="#8fa2b5">own deploy</text>
+<rect x="347.3333333333333" y="128" width="228" height="132" rx="14" fill="#141d28" stroke="#3a4757" stroke-width="1" opacity="0.72"/>
+<text x="365.3333333333333" y="160" font-size="15" font-weight="700" fill="#8fa2b5">AKM Pay</text>
+<text x="365.3333333333333" y="179" font-size="10.5" fill="#3a4757">Payment gateway</text>
+<line x1="365.3333333333333" y1="190" x2="557.3333333333333" y2="190" stroke="#243141"/>
+<text x="365.3333333333333" y="208" font-size="10" fill="#8fa2b5">port 4100</text>
+<text x="365.3333333333333" y="226" font-size="10" fill="#8fa2b5">own database</text>
+<text x="365.3333333333333" y="244" font-size="10" fill="#8fa2b5">own deploy</text>
+<rect x="644.6666666666666" y="128" width="228" height="132" rx="14" fill="#141d28" stroke="#3a4757" stroke-width="1" opacity="0.72"/>
+<text x="662.6666666666666" y="160" font-size="15" font-weight="700" fill="#8fa2b5">AKM Clearing</text>
+<text x="662.6666666666666" y="179" font-size="10.5" fill="#3a4757">Payment processor</text>
+<line x1="662.6666666666666" y1="190" x2="854.6666666666666" y2="190" stroke="#243141"/>
+<text x="662.6666666666666" y="208" font-size="10" fill="#8fa2b5">port 4200</text>
+<text x="662.6666666666666" y="226" font-size="10" fill="#8fa2b5">own database</text>
+<text x="662.6666666666666" y="244" font-size="10" fill="#8fa2b5">own deploy</text>
+<rect x="942.0" y="128" width="228" height="132" rx="14" fill="#141d28" stroke="#4fd1a5" stroke-width="2.4" opacity="1"/>
+<rect x="942.0" y="102" width="112" height="20" rx="10" fill="#4fd1a5"/>
+<text x="998.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#0a0f16">THIS REPOSITORY</text>
+<text x="960.0" y="160" font-size="15" font-weight="700" fill="#e8eef6">AKM Bank</text>
+<text x="960.0" y="179" font-size="10.5" fill="#4fd1a5">Acquiring bank</text>
+<line x1="960.0" y1="190" x2="1152.0" y2="190" stroke="#243141"/>
+<text x="960.0" y="208" font-size="10" fill="#8fa2b5">port 4300</text>
+<text x="960.0" y="226" font-size="10" fill="#8fa2b5">own database</text>
+<text x="960.0" y="244" font-size="10" fill="#8fa2b5">own deploy</text>
+<text x="610.0" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f0a35c" letter-spacing="0.6">RAIL A</text>
+<path d="M461.3333333333333,260 V361.0 H506.0" fill="none" stroke="#3a4757" stroke-width="1.6" marker-end="url(#acqc_ar)"/>
+<text x="496.0" y="352.0" text-anchor="end" font-size="9.5" font-weight="700" fill="#3a4757" letter-spacing="0.6">RAIL B</text>
+<rect x="506.0" y="334" width="208" height="54" rx="12" fill="#141d28" stroke="#3a4757" stroke-width="1" opacity="0.7"/>
+<text x="610.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3a4757">Stripe</text>
+<text x="610.0" y="374" text-anchor="middle" font-size="9.5" fill="#8fa2b5">processes AND acquires</text>
+<path d="M714.0,361.0 H758.6666666666666 V260" fill="none" stroke="#3a4757" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#acqc_ar)"/>
+<text x="770.6666666666666" y="353.0" font-size="9" fill="#8fa2b5">external-capture</text>
+<text x="770.6666666666666" y="366.0" font-size="9" fill="#8fa2b5">(books only)</text>
+<circle r="4" fill="#3a4757" filter="url(#acqc_glow)" opacity="0.4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M461.3333333333333,260 V361.0 H506.0"/></circle>
+<circle r="3.4" fill="#3a4757" opacity="0.3"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M714.0,361.0 H758.6666666666666 V260"/></circle>
+<path d="M164.0,260 V395.0 H610.0" fill="none" stroke="#3a4757" stroke-width="1" stroke-dasharray="2 5" opacity="0.55"/>
+<text x="172.0" y="391.0" font-size="9" fill="#8fa2b5" opacity="0.9">the store asks for a rail; only AKM Pay calls Stripe</text>
+<text x="1056.0" y="282" text-anchor="middle" font-size="9.5" fill="#3a4757">not called on rail B</text>
+<text x="50" y="430" font-size="11" font-weight="700" fill="#4fd1a5" letter-spacing="0.6">THIS REPOSITORY OWNS</text>
+<text x="50" y="450" font-size="10.5" fill="#8fa2b5">- The issuer simulator and its decision rules</text>
+<text x="50" y="466" font-size="10.5" fill="#8fa2b5">- Ledger #2, the second set of books</text>
+<text x="50" y="482" font-size="10.5" fill="#8fa2b5">- Reversal tombstones, so reversal is order-independent</text>
+<text x="50" y="498" font-size="10.5" fill="#8fa2b5">- Settlement batches, cut and transmitted</text>
+<text x="640" y="430" font-size="11" font-weight="700" fill="#f07a6a" letter-spacing="0.6">IT DELIBERATELY DOES NOT OWN</text>
+<text x="640" y="450" font-size="10.5" fill="#8fa2b5">- A card number. The vault stays at AKM Pay</text>
+<text x="640" y="466" font-size="10.5" fill="#8fa2b5">- The merchant relationship. It knows a MID, not a shop</text>
+<text x="640" y="482" font-size="10.5" fill="#8fa2b5">- Anything on the Stripe rail. It is never called for those</text>
+<text x="640" y="498" font-size="10.5" fill="#8fa2b5">- The processor ledger. Agreement is proved, not shared</text>
+<text x="50" y="538" font-size="10.5" fill="#8fa2b5">This bank books interchange as revenue because it is the one keeping it. The processor books none. Both are correct.</text>
+</svg>
